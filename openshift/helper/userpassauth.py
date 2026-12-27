@@ -44,9 +44,10 @@ class OCPLoginConfiguration(KubeConfig):
         self.ocp_username = ocp_username
         self.ocp_password = ocp_password
 
-        super(OCPLoginConfiguration, self).__init__(host=host, api_key=None,
-                api_key_prefix=None, username=None,
-                password=None, discard_unknown_keys=discard_unknown_keys)
+        super(OCPLoginConfiguration, self).__init__(host=host)
+        # Kubernetes 37 removed this constructor argument. Older clients
+        # store it directly on the configuration.
+        self.discard_unknown_keys = discard_unknown_keys
 
     def get_token(self):
         # python-requests takes either a bool or a path to a ca file as the 'verify' param
